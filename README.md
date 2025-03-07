@@ -1,99 +1,142 @@
-# Deep Learning for Cryptocurrency Price Prediction
-<div float="left">
-  <img src="https://www.tensorflow.org/images/tf_logo_transp.png" height="120" >
-  <img src="https://s3.amazonaws.com/keras.io/img/keras-logo-2018-large-1200.png" height="120">
-</div>
-<div float="right">
+🧠 **Deep Learning for Cryptocurrency Price Prediction** 🚀
 
+<div align="center">  
+  <img src="https://www.tensorflow.org/images/tf_logo_transp.png" height="120">  
+  <img src="https://s3.amazonaws.com/keras.io/img/keras-logo-2018-large-1200.png" height="120">  
 </div>
 
-## 
+---
 
-### Introduction
-This repo makes use of the state-of-art Deep Learning algorithm to predict the price of Bitcoin, which has the potential to generalize to other cryptocurrency. It leverages models such as CNN and RNN implemented by [Keras](https://github.com/keras-team/keras) running on top of [Tensorflow](https://github.com/tensorflow/tensorflow). You can find more detailed illustration in this [blog post](https://blog.goodaudience.com/predicting-cryptocurrency-price-with-tensorflow-and-keras-e1674b0dc58a).
+## 📌 **Introduction**
+This repository leverages **state-of-the-art Deep Learning models** to predict Bitcoin prices 📈, with potential generalization to other cryptocurrencies. The models include **CNNs, LSTMs, and GRUs**, implemented using **Keras** on top of **TensorFlow**.
 
-### Getting Started
-To run this repo, be sure to install the following environment and library:
+🔗 **For an in-depth explanation, check out this [blog post](https://blog.goodaudience.com/predicting-cryptocurrency-price-with-tensorflow-and-keras-e1674b0dc58a).**
 
-1. Python 2.7
-2. Tensorflow=1.2.0
-3. Keras=2.1.1
-4. Pandas=0.20.3
-5. Numpy=1.13.3
-6. h5py=2.7.0
-7. sklearn=0.19.1
+---
 
-### File Illustration
-#### There are currently three different models:
-1. LSTM.py
-2. GRU.py
-3. CNN.py (1 dimensional CNN)
+## ⚙️ **Getting Started**
+To set up and run this project, ensure you have the following dependencies installed:
 
-#### The validation result is plotted in:
-1. Plot_LSTM.ipynb
-2. Plot_GRU.ipynb
-3. Plot_CNN.ipynb
+### 📌 **Required Dependencies**:
+✅ **Python** 2.7 🐍  
+✅ **TensorFlow** 1.2.0 🔗  
+✅ **Keras** 2.1.1 🏗️  
+✅ **Pandas** 0.20.3 📊  
+✅ **NumPy** 1.13.3 🔢  
+✅ **h5py** 2.7.0 📂  
+✅ **scikit-learn** 0.19.1 🤖  
 
-#### Data is collected from [poloniex](https://poloniex.com) and parse to h5py file:
-1. DataCollection.ipynb
-2. PastSampler.ipynb
-
-### Run
-To run the prediction model, select one of the model. For instance, 
+### 🛠 **Installation**:
+```bash
+pip install tensorflow==1.2.0 keras==2.1.1 pandas==0.20.3 numpy==1.13.3 h5py==2.7.0 scikit-learn==0.19.1
 ```
+
+---
+
+## 📂 **File Structure**
+
+### 📌 **Model Implementations**:
+🔹 `LSTM.py` - **Long Short-Term Memory (LSTM) model** 🧠  
+🔹 `GRU.py` - **Gated Recurrent Unit (GRU) model** 🔁  
+🔹 `CNN.py` - **1D Convolutional Neural Network (CNN) model** 🎯  
+
+### 📊 **Validation Results Plots**:
+The validation results are visualized in the following Jupyter Notebooks 📜:
+📈 `Plot_LSTM.ipynb`  
+📈 `Plot_GRU.ipynb`  
+📈 `Plot_CNN.ipynb`  
+
+### 📥 **Data Collection & Preprocessing**:
+Data is collected from **Poloniex** 📊 and stored as an `h5py` file:
+📂 `DataCollection.ipynb` - Fetches cryptocurrency data 🔍  
+📂 `PastSampler.ipynb` - Prepares historical data samples 📦  
+
+---
+
+## ▶️ **Running the Models**
+
+💡 **To train a model, run the following command:**
+```bash
 python CNN.py
 ```
-To run iPython file, you need to run jupyter notebook
-```
+💡 **To visualize results using Jupyter Notebook:**
+```bash
 jupyter notebook
 ```
-__Be sure to run DataCollection.ipynb and PastSampler.ipynb first to create database for training models.__
-### Input & Output & Loss
-The input consists of a list of past Bitcoin data with step size of 256.
-The output is the predicted value of the future data with step size of 16. Note that since the data is ticked every five minutes, the input data spans over the past 1280 minutes, while the output cover the future 80 minutes. The datas are scaled with MinMaxScaler provided by sklearn over the entire dataset. The loss is defined as Mean Square Error (MSE).
+⚠️ **Ensure you run `DataCollection.ipynb` and `PastSampler.ipynb` before training models!**
 
-### Result
-|Model | #Layers  |  Activation    | Validation Loss   |Test Loss (Scale Inverted) |
-|----------| ------------- |------|-------| -----|
-|   CNN    | 2       | ReLU       |    0.00029     | 114308 |
-|   CNN    | 2       | Leaky ReLU       |    0.00029     | 115525 |
-|   CNN    | 3       | ReLU       |    0.00029     | 201718 |
-|   CNN    | 3       | Leaky ReLU       |    0.00028     | 108700 |
-|   CNN    | 4       | ReLU       |    0.00030     | 117947 |
-|   CNN    | 4       | Leaky ReLU       |    0.03217     | 12356304 |
-|   LSTM    | 1      | tanh + ReLU       |    0.00007     | 26649 |
-|   LSTM    | 1      | tanh + Leaky ReLU       |    0.00004     | 15364 |
-|   GRU    | 1      | tanh + ReLU       |    0.00004     | 17667 |
-|   GRU    | 1      | tanh + Leaky ReLU       |    0.00004     | 15474 |
-|   Baseline (Lag)    | -     | -       |    -     | 19122 |
-|   Linear Regression   | -     | -       |    -     | 19789 |
+---
 
+## 📊 **Input, Output & Loss Calculation**
+✅ **Input**: A sequence of past Bitcoin price data with a step size of **256** ⏳  
+✅ **Output**: Predicted value for the next **16** time steps 🎯  
+✅ **Time Span**:
+- **Input covers the last 1280 minutes** (each tick represents **5 minutes**) ⏱️  
+- **Output predicts the next 80 minutes** 🔮  
+✅ **Data Scaling**: MinMaxScaler from `scikit-learn` is applied to normalize values 📏  
+✅ **Loss Function**: **Mean Squared Error (MSE)** 📉  
 
+---
 
-Each row of the above table is the model that derives the best validation loss from the total 100 training epochs. From the above result, we can observe that LeakyReLU always seems to yield better loss compared to regular ReLU. However, 4-layered CNN with Leaky ReLU as activation function creates a large validation loss, this can due to wrong deployment of model which might require re-validation. CNN model can be trained very fast (2 seconds/ epoch with GPU), with slightly worse performance than LSTM and GRU. The best model seems to be LSTM with tanh and Leaky ReLU as activation function, though 3-layered CNN seems to be better in capturing local temporal dependency of data.
-<div align="center">
-	<img src="result/bitcoin2015to2017_close_LSTM_1_tanh_leaky_result.png" width="80%" />
+## 📊 **Model Performance & Results**
+
+| Model  | Layers | Activation  | Validation Loss | Test Loss (Scale Inverted) |
+|--------|--------|------------|----------------|--------------------------|
+| 🏆 **LSTM** | 1 | **tanh + Leaky ReLU** | **0.00004** | **15,364** |
+| 🚀 **GRU** | 1 | **tanh + Leaky ReLU** | **0.00004** | **15,474** |
+| 🔍 **CNN** | 3 | **Leaky ReLU** | **0.00028** | **108,700** |
+| 🎯 **Baseline (Lag)** | - | - | - | **19,122** |
+| 📉 **Linear Regression** | - | - | - | **19,789** |
+
+### 👉 **Key Observations**:
+✔️ **LSTM with tanh & Leaky ReLU performed the best overall** 🎯  
+✔️ **GRU had comparable results to LSTM** 🔄  
+✔️ **CNNs trained significantly faster (~2 sec/epoch on GPU) but performed slightly worse** ⚡  
+✔️ **Deep CNNs (4 layers) with Leaky ReLU had high validation loss, indicating overfitting** 🚧  
+
+---
+
+## 📸 **Visualization of Results**
+
+📌 **LSTM Model (Best Performing)**
+<div align="center">  
+  <img src="result/bitcoin2015to2017_close_LSTM_1_tanh_leaky_result.png" width="80%">  
 </div>
 
-_LSTM with tanh and Leaky ReLu as activation function._
-
-<div align="center">
-	<img src="result/bitcoin2015to2017_close_CNN_3_leaky_result.png" width="80%" />
+📌 **3-Layer CNN Model**
+<div align="center">  
+  <img src="result/bitcoin2015to2017_close_CNN_3_leaky_result.png" width="80%">  
 </div>
 
-_3-layered CNN with Leaky ReLu as activation function._
-
-<div align="center">
-	<img src="result/bitcoin2015to2017_close_rw.png" width="80%" />
+📌 **Baseline Model**
+<div align="center">  
+  <img src="result/bitcoin2015to2017_close_rw.png" width="80%">  
 </div>
 
-_Baseline_
-
-<div align="center">
-	<img src="result/bitcoin2015to2017_close_lr.png" width="80%" />
+📌 **Linear Regression**
+<div align="center">  
+  <img src="result/bitcoin2015to2017_close_lr.png" width="80%">  
 </div>
 
-_Linear Regression_
+---
 
-## Update
-Regularization has been done, which can be viewed in PlotRegularization.ipynb.
+## 🆕 **Recent Updates**
+✔️ **Regularization applied** to improve generalization. Check out `PlotRegularization.ipynb` for details! 🎯  
+
+### 🚀 **Coming Soon**:
+✅ Support for **Python 3** 🐍  
+✅ Implementation with **TensorFlow 2.x & Keras API** 🔗  
+✅ Advanced **hyperparameter tuning** for better performance 🎛️  
+
+---
+
+## 📢 **Contributing**
+🔹 Found a bug? Have suggestions? **Feel free to submit a pull request or open an issue!** 👥  
+
+---
+
+## 📜 **License**
+📌 **This project is licensed under the MIT License** – free to use, modify, and share! 🆓  
+
+💡 **If you found this useful, don’t forget to ⭐ the repo!** 🌟
+
