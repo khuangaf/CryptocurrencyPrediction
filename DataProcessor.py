@@ -30,7 +30,7 @@ df.head()
 
 
 prices= df.loc[:,'Close'].values
-times = df.loc[:,'Close'].values
+times = df.loc[:, 'Datetime'].values
 prices.shape
 
 
